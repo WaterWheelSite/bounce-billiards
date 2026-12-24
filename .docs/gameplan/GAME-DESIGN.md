@@ -17,7 +17,7 @@
 | Owning files | Each section file owns its rules and numbers; this document is the complete master snapshot rebuilt at handoff. If this snapshot and an owning file disagree, the owning file wins and the snapshot must be rebuilt. |
 | Status line | **Design complete. Prototype result: `HOLD — awaiting prototype test results`. Release readiness: `HOLD — verification pending`.** |
 
-**Build state:** No Unity project, build, automated Unity test run, moderated playtest, legal/trademark sign-off or official age rating exists in this session. Gates 1, 2, 3 and 5 pass at design level; Gates 4 and 6 are recorded with honest `HOLD` evidence status. The package is delivered under `bounce-billiards/.docs/gameplan/` and is intended for the repository `WaterWheelSite/bounce-billiards`.
+**Build state:** No Unity project, build, automated Unity test run, moderated playtest, legal/trademark sign-off or official age rating exists in this session. Gates 1, 2, 3 and 5 pass at design level; Gates 4 and 6 are recorded with honest `HOLD` evidence status. The package is delivered under `bounce-billiards/.docs/gameplan/` and published to the private repository `WaterWheelSite/bounce-billiards`.
 
 ---
 
