@@ -1,0 +1,258 @@
+{
+  "schema": "bounce-level/1",
+  "id": "LVL-04-03",
+  "chapter": 4,
+  "index": 3,
+  "titleKey": "level.lvl-04-03.title",
+  "title": "The Warden's Question",
+  "tier": "Expert",
+  "type": "Story",
+  "difficulty": "Expert",
+  "parShots": 6,
+  "shotLimit": 9,
+  "starRules": {
+    "one": "Reach the Goal Well with all required seals complete.",
+    "two": "Complete the level with shotsUsed <= parShots + 2.",
+    "three": "Complete the level with shotsUsed <= parShots AND every optional Memory Echo in the level collected."
+  },
+  "optionalEchoTotal": 1,
+  "optionalMoteIds": [
+    "MEM-11"
+  ],
+  "expectedMinutes": 9,
+  "targetFirstTry": "28%",
+  "music": "MUS-006",
+  "storyBefore": "STB-022",
+  "storyAfter": "STB-023",
+  "restoration": null,
+  "newElement": "Expert synthesis of every material and both echo kinds before the final choice",
+  "teaching": "Demonstrate every mastered skill in one long chain while the Warden watches.",
+  "summary": "Light a two-hit rubber seal and a two-hit stone seal plus ice and membrane seals, open the bridge, fuse two Launch Echoes, collect MEM-11 and enter the Goal Well.",
+  "goal": "Light a two-hit rubber seal and a two-hit stone seal plus ice and membrane seals, open the bridge, fuse two Launch Echoes, collect MEM-11 and enter the Goal Well.",
+  "layoutNote": "Same structural grammar as LVL-03-04 with dawn terrace materials: rotor top-left, bridge to cradle, three seals plus MEM-11 in alcove, G below the Warden.",
+  "objectsDetail": "OBJ-001 Bobo; OBJ-002 Rubber; OBJ-003 Stone; OBJ-004 Ice; OBJ-005 Membrane; OBJ-008 E_rotor (Mechanism); OBJ-007 E_moss (10,7) and E_spark (6,6); OBJ-009 C_moss at P_cradle; OBJ-010 K_rotor at P_socket; OBJ-012 B1; OBJ-006 S1 (2 hits, rubber), S2 (2 hits, stone), S3 (ice), S4 (membrane); OBJ-014 MEM-11; OBJ-013 Goal Well.",
+  "nodes": [
+    "P_start",
+    "P_socket",
+    "P_cradle",
+    "P_far",
+    "P_pad",
+    "G"
+  ],
+  "startNode": "P_start",
+  "seals": [
+    {
+      "id": "S1",
+      "hits": 2,
+      "material": "rubber",
+      "required": true
+    },
+    {
+      "id": "S2",
+      "hits": 2,
+      "material": "stone",
+      "required": true
+    },
+    {
+      "id": "S3",
+      "hits": 1,
+      "material": "ice",
+      "required": true
+    },
+    {
+      "id": "S4",
+      "hits": 1,
+      "material": "membrane",
+      "required": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "E_rotor",
+      "name": "Broken Rotor",
+      "kind": "mechanism"
+    },
+    {
+      "id": "E_moss",
+      "name": "Mossback Echo",
+      "kind": "launch",
+      "vector": [
+        10,
+        7
+      ]
+    },
+    {
+      "id": "E_spark",
+      "name": "Impact Pillar",
+      "kind": "launch",
+      "vector": [
+        6,
+        6
+      ]
+    }
+  ],
+  "cradles": [
+    {
+      "id": "C_moss",
+      "matches": "E_moss",
+      "node": "P_cradle"
+    }
+  ],
+  "sockets": [
+    {
+      "id": "K_rotor",
+      "matches": "E_rotor",
+      "node": "P_socket",
+      "opens": "B1"
+    }
+  ],
+  "rotors": [
+    {
+      "id": "R1",
+      "opens": "B1"
+    }
+  ],
+  "bridges": [
+    {
+      "id": "B1",
+      "initiallyOpen": false
+    }
+  ],
+  "motes": [
+    {
+      "id": "MEM-11",
+      "optional": true
+    }
+  ],
+  "goalId": "G",
+  "canonicalSolution": [
+    {
+      "shot": 1,
+      "from": "P_start",
+      "mode": "normal",
+      "aimDeg": 20,
+      "powerPct": 70,
+      "echo": null,
+      "fuse": [],
+      "contacts": [
+        {
+          "target": "E_rotor",
+          "result": "capture"
+        },
+        {
+          "target": "S1",
+          "result": "hit"
+        }
+      ],
+      "restAt": "P_socket"
+    },
+    {
+      "action": "replayMechanism",
+      "at": "K_rotor",
+      "echo": "E_rotor"
+    },
+    {
+      "shot": 2,
+      "from": "P_socket",
+      "mode": "normal",
+      "aimDeg": 40,
+      "powerPct": 65,
+      "echo": null,
+      "fuse": [],
+      "contacts": [
+        {
+          "target": "B1",
+          "result": "cross"
+        },
+        {
+          "target": "E_moss",
+          "result": "capture"
+        },
+        {
+          "target": "S1",
+          "result": "hit"
+        }
+      ],
+      "restAt": "P_cradle"
+    },
+    {
+      "shot": 3,
+      "from": "P_cradle",
+      "mode": "normal",
+      "aimDeg": 290,
+      "powerPct": 65,
+      "echo": null,
+      "fuse": [],
+      "contacts": [
+        {
+          "target": "E_spark",
+          "result": "capture"
+        },
+        {
+          "target": "S2",
+          "result": "hit"
+        }
+      ],
+      "restAt": "P_cradle"
+    },
+    {
+      "shot": 4,
+      "from": "P_cradle",
+      "mode": "compound",
+      "aimDeg": 0,
+      "powerPct": 0,
+      "echo": null,
+      "fuse": [
+        "E_moss",
+        "E_spark"
+      ],
+      "contacts": [
+        {
+          "target": "S2",
+          "result": "hit"
+        },
+        {
+          "target": "S3",
+          "result": "hit"
+        }
+      ],
+      "restAt": "P_far"
+    },
+    {
+      "shot": 5,
+      "from": "P_far",
+      "mode": "normal",
+      "aimDeg": 25,
+      "powerPct": 60,
+      "echo": null,
+      "fuse": [],
+      "contacts": [
+        {
+          "target": "MEM-11",
+          "result": "collect"
+        },
+        {
+          "target": "S4",
+          "result": "hit"
+        }
+      ],
+      "restAt": "P_pad"
+    },
+    {
+      "shot": 6,
+      "from": "P_pad",
+      "mode": "normal",
+      "aimDeg": 340,
+      "powerPct": 55,
+      "echo": null,
+      "fuse": [],
+      "contacts": [
+        {
+          "target": "G",
+          "result": "goal"
+        }
+      ],
+      "restAt": "G"
+    }
+  ]
+}

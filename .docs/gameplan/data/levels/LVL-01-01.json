@@ -1,0 +1,87 @@
+{
+  "schema": "bounce-level/1",
+  "id": "LVL-01-01",
+  "chapter": 1,
+  "index": 1,
+  "titleKey": "level.lvl_01_01.title",
+  "title": "First Spark",
+  "tier": "Tutorial",
+  "type": "Tutorial",
+  "difficulty": "Tutorial",
+  "parShots": 2,
+  "shotLimit": 5,
+  "starRules": {
+    "one": "Reach the Goal Well with all required seals complete.",
+    "two": "Complete the level with shotsUsed <= parShots + 2.",
+    "three": "Complete the level with shotsUsed <= parShots AND every optional Memory Echo in the level collected."
+  },
+  "optionalEchoTotal": 0,
+  "optionalMoteIds": [],
+  "expectedMinutes": 2,
+  "targetFirstTry": "95%",
+  "music": "MUS-003",
+  "storyBefore": "STB-001",
+  "storyAfter": "STB-002",
+  "restoration": null,
+  "newElement": "Aim, launch, rubber bounce, Pulse Seal, Goal Well",
+  "teaching": "Aim and launch Bobo, bounce off coral rubber, light one seal and enter the Goal Well.",
+  "summary": "Aim from Bobo, launch, bounce off coral rubber and light one seal; then settle and roll into the Goal Well.",
+  "goal": "Aim from Bobo, launch, bounce off coral rubber and light one seal; then settle and roll into the Goal Well.",
+  "layoutNote": "Node P_start at left pad (x=2,y=3); rubber curve on right face; S1 above the bounce; P_pad1 on the middle ledge; Goal Well G lower-right; void boundary outside chamber.",
+  "objectsDetail": "OBJ-001 Bobo; OBJ-002 Rubber surface; OBJ-006 Pulse Seal S1 (1 hit, rubber); OBJ-013 Goal Well; OBJ-016 Perch (2).",
+  "nodes": [
+    "P_start",
+    "P_pad1",
+    "G"
+  ],
+  "startNode": "P_start",
+  "seals": [
+    {
+      "id": "S1",
+      "hits": 1,
+      "material": "rubber",
+      "required": true
+    }
+  ],
+  "sources": [],
+  "cradles": [],
+  "sockets": [],
+  "rotors": [],
+  "bridges": [],
+  "motes": [],
+  "goalId": "G",
+  "canonicalSolution": [
+    {
+      "shot": 1,
+      "from": "P_start",
+      "mode": "normal",
+      "aimDeg": 18,
+      "powerPct": 60,
+      "echo": null,
+      "fuse": [],
+      "contacts": [
+        {
+          "target": "S1",
+          "result": "hit"
+        }
+      ],
+      "restAt": "P_pad1"
+    },
+    {
+      "shot": 2,
+      "from": "P_pad1",
+      "mode": "normal",
+      "aimDeg": 35,
+      "powerPct": 55,
+      "echo": null,
+      "fuse": [],
+      "contacts": [
+        {
+          "target": "G",
+          "result": "goal"
+        }
+      ],
+      "restAt": "G"
+    }
+  ]
+}

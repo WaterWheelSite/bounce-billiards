@@ -1,0 +1,157 @@
+{
+  "schema": "bounce-level/1",
+  "id": "LVL-02-03",
+  "chapter": 2,
+  "index": 3,
+  "titleKey": "level.lvl-02-03.title",
+  "title": "The Rotor Remembers",
+  "tier": "Medium",
+  "type": "Standard",
+  "difficulty": "Medium",
+  "parShots": 3,
+  "shotLimit": 6,
+  "starRules": {
+    "one": "Reach the Goal Well with all required seals complete.",
+    "two": "Complete the level with shotsUsed <= parShots + 2.",
+    "three": "Complete the level with shotsUsed <= parShots AND every optional Memory Echo in the level collected."
+  },
+  "optionalEchoTotal": 1,
+  "optionalMoteIds": [
+    "MEM-04"
+  ],
+  "expectedMinutes": 4,
+  "targetFirstTry": "66%",
+  "music": "MUS-004",
+  "storyBefore": null,
+  "storyAfter": "STB-009",
+  "restoration": null,
+  "newElement": "Capture a Mechanism Echo and replay it at an Echo Socket to extend a bridge",
+  "teaching": "Capture the broken rotor's last rotation, replay it at the Echo Socket and cross the extended bridge.",
+  "summary": "Hit the broken rotor to capture a Mechanism Echo and light a stone seal, replay it at the Echo Socket to extend B1, collect MEM-04, light a rubber seal and enter the Goal Well.",
+  "goal": "Hit the broken rotor to capture a Mechanism Echo and light a stone seal, replay it at the Echo Socket to extend B1, collect MEM-04, light a rubber seal and enter the Goal Well.",
+  "layoutNote": "E_rotor top-left, S1 beneath it, K_rotor on central pad, B1 spans to P_pad1, MEM-04 and S2 beside the landing, G upper-right.",
+  "objectsDetail": "OBJ-001 Bobo; OBJ-002 Rubber; OBJ-003 Stone; OBJ-008 Echo Source E_rotor (Mechanism); OBJ-010 Echo Socket K_rotor at P_socket; OBJ-011 Rotor Gate R1; OBJ-012 Spring Bridge B1; OBJ-006 Pulse Seals S1 (stone), S2 (rubber); OBJ-014 Memory Mote MEM-04; OBJ-013 Goal Well.",
+  "nodes": [
+    "P_start",
+    "P_socket",
+    "P_pad1",
+    "G"
+  ],
+  "startNode": "P_start",
+  "seals": [
+    {
+      "id": "S1",
+      "hits": 1,
+      "material": "stone",
+      "required": true
+    },
+    {
+      "id": "S2",
+      "hits": 1,
+      "material": "rubber",
+      "required": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "E_rotor",
+      "name": "Broken Rotor",
+      "kind": "mechanism"
+    }
+  ],
+  "cradles": [],
+  "sockets": [
+    {
+      "id": "K_rotor",
+      "matches": "E_rotor",
+      "node": "P_socket",
+      "opens": "B1"
+    }
+  ],
+  "rotors": [
+    {
+      "id": "R1",
+      "opens": "B1"
+    }
+  ],
+  "bridges": [
+    {
+      "id": "B1",
+      "initiallyOpen": false
+    }
+  ],
+  "motes": [
+    {
+      "id": "MEM-04",
+      "optional": true
+    }
+  ],
+  "goalId": "G",
+  "canonicalSolution": [
+    {
+      "shot": 1,
+      "from": "P_start",
+      "mode": "normal",
+      "aimDeg": 300,
+      "powerPct": 65,
+      "echo": null,
+      "fuse": [],
+      "contacts": [
+        {
+          "target": "E_rotor",
+          "result": "capture"
+        },
+        {
+          "target": "S1",
+          "result": "hit"
+        }
+      ],
+      "restAt": "P_socket"
+    },
+    {
+      "action": "replayMechanism",
+      "at": "K_rotor",
+      "echo": "E_rotor"
+    },
+    {
+      "shot": 2,
+      "from": "P_socket",
+      "mode": "normal",
+      "aimDeg": 10,
+      "powerPct": 60,
+      "echo": null,
+      "fuse": [],
+      "contacts": [
+        {
+          "target": "B1",
+          "result": "cross"
+        },
+        {
+          "target": "MEM-04",
+          "result": "collect"
+        },
+        {
+          "target": "S2",
+          "result": "hit"
+        }
+      ],
+      "restAt": "P_pad1"
+    },
+    {
+      "shot": 3,
+      "from": "P_pad1",
+      "mode": "normal",
+      "aimDeg": 40,
+      "powerPct": 55,
+      "echo": null,
+      "fuse": [],
+      "contacts": [
+        {
+          "target": "G",
+          "result": "goal"
+        }
+      ],
+      "restAt": "G"
+    }
+  ]
+}

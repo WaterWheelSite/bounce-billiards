@@ -1,0 +1,140 @@
+{
+  "schema": "bounce-level/1",
+  "id": "LVL-02-01",
+  "chapter": 2,
+  "index": 1,
+  "titleKey": "level.lvl_02_01.title",
+  "title": "The Leap That Sleeps",
+  "tier": "Easy",
+  "type": "Standard",
+  "difficulty": "Easy",
+  "parShots": 3,
+  "shotLimit": 6,
+  "starRules": {
+    "one": "Reach the Goal Well with all required seals complete.",
+    "two": "Complete the level with shotsUsed <= parShots + 2.",
+    "three": "Complete the level with shotsUsed <= parShots AND every optional Memory Echo in the level collected."
+  },
+  "optionalEchoTotal": 0,
+  "optionalMoteIds": [],
+  "expectedMinutes": 4,
+  "targetFirstTry": "78%",
+  "music": "MUS-004",
+  "storyBefore": "STB-006",
+  "storyAfter": "STB-007",
+  "restoration": null,
+  "newElement": "Capture a Launch Echo from Mossback and replay it at its Echo Cradle",
+  "teaching": "Capture the sleeping giant's last leap, carry it to the Echo Cradle and cross the canyon.",
+  "summary": "Hit the sleeping Mossback to capture its Launch Echo, light S1, carry the echo to the Echo Cradle on the canyon edge, replay the leap to light S2 and S3, then reach the Goal Well.",
+  "goal": "Hit the sleeping Mossback to capture its Launch Echo, light S1, carry the echo to the Echo Cradle on the canyon edge, replay the leap to light S2 and S3, then reach the Goal Well.",
+  "layoutNote": "Mossback E_moss on a left ledge above P_start; S1 on coral rubber above it; P_edge and C_moss at the canyon rim; far wall holds S2 and S3; G on the far shelf.",
+  "objectsDetail": "OBJ-001 Bobo; OBJ-002 Rubber; OBJ-003 Stone; OBJ-005 Membrane; OBJ-007 Echo Source E_moss (Launch vector 10,6); OBJ-009 Echo Cradle C_moss at P_edge; OBJ-006 Pulse Seals S1 (rubber), S2 (stone), S3 (membrane); OBJ-013 Goal Well.",
+  "nodes": [
+    "P_start",
+    "P_edge",
+    "P_far",
+    "G"
+  ],
+  "startNode": "P_start",
+  "seals": [
+    {
+      "id": "S1",
+      "hits": 1,
+      "material": "rubber",
+      "required": true
+    },
+    {
+      "id": "S2",
+      "hits": 1,
+      "material": "stone",
+      "required": true
+    },
+    {
+      "id": "S3",
+      "hits": 1,
+      "material": "membrane",
+      "required": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "E_moss",
+      "name": "Mossback",
+      "kind": "launch",
+      "vector": [
+        10,
+        6
+      ]
+    }
+  ],
+  "cradles": [
+    {
+      "id": "C_moss",
+      "matches": "E_moss",
+      "node": "P_edge"
+    }
+  ],
+  "sockets": [],
+  "rotors": [],
+  "bridges": [],
+  "motes": [],
+  "goalId": "G",
+  "canonicalSolution": [
+    {
+      "shot": 1,
+      "from": "P_start",
+      "mode": "normal",
+      "aimDeg": 20,
+      "powerPct": 65,
+      "echo": null,
+      "fuse": [],
+      "contacts": [
+        {
+          "target": "E_moss",
+          "result": "capture"
+        },
+        {
+          "target": "S1",
+          "result": "hit"
+        }
+      ],
+      "restAt": "P_edge"
+    },
+    {
+      "shot": 2,
+      "from": "P_edge",
+      "mode": "echo",
+      "aimDeg": 0,
+      "powerPct": 0,
+      "echo": "E_moss",
+      "fuse": [],
+      "contacts": [
+        {
+          "target": "S2",
+          "result": "hit"
+        },
+        {
+          "target": "S3",
+          "result": "hit"
+        }
+      ],
+      "restAt": "P_far"
+    },
+    {
+      "shot": 3,
+      "from": "P_far",
+      "mode": "normal",
+      "aimDeg": 335,
+      "powerPct": 55,
+      "echo": null,
+      "fuse": [],
+      "contacts": [
+        {
+          "target": "G",
+          "result": "goal"
+        }
+      ],
+      "restAt": "G"
+    }
+  ]
+}

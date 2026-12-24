@@ -1,0 +1,19 @@
+name: Validate design package
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify canonical level solutions
+        run: python tools/verify_level_solutions.py
+      - name: Validate package, prompts, registers and traceability
+        run: python tools/validate_package.py

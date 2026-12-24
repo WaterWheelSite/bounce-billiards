@@ -1,0 +1,120 @@
+{
+  "schema": "bounce-level/1",
+  "id": "LVL-01-03",
+  "chapter": 1,
+  "index": 3,
+  "titleKey": "level.lvl-01-03.title",
+  "title": "Ice Lane",
+  "tier": "Easy",
+  "type": "Standard",
+  "difficulty": "Easy",
+  "parShots": 3,
+  "shotLimit": 6,
+  "starRules": {
+    "one": "Reach the Goal Well with all required seals complete.",
+    "two": "Complete the level with shotsUsed <= parShots + 2.",
+    "three": "Complete the level with shotsUsed <= parShots AND every optional Memory Echo in the level collected."
+  },
+  "optionalEchoTotal": 0,
+  "optionalMoteIds": [],
+  "expectedMinutes": 3,
+  "targetFirstTry": "82%",
+  "music": "MUS-003",
+  "storyBefore": null,
+  "storyAfter": null,
+  "restoration": null,
+  "newElement": "Ice tangent slide, curved bumper and three-seal route",
+  "teaching": "Use an ice surface to slide around a corner while hitting two seals in one shot.",
+  "summary": "Light an ice seal, a rubber seal and a stone seal in two launch shots, then enter the Goal Well.",
+  "goal": "Light an ice seal, a rubber seal and a stone seal in two launch shots, then enter the Goal Well.",
+  "layoutNote": "Ice lane wraps the left corner; S1 sits at the lane exit, S2 on rubber at the top, S3 on the far shelf beside G.",
+  "objectsDetail": "OBJ-001 Bobo; OBJ-004 Ice surface; OBJ-002 Rubber wall; OBJ-003 Stone bumper; OBJ-006 Pulse Seals S1 (ice), S2 (rubber), S3 (stone); OBJ-013 Goal Well.",
+  "nodes": [
+    "P_start",
+    "P_pad1",
+    "P_pad2",
+    "G"
+  ],
+  "startNode": "P_start",
+  "seals": [
+    {
+      "id": "S1",
+      "hits": 1,
+      "material": "ice",
+      "required": true
+    },
+    {
+      "id": "S2",
+      "hits": 1,
+      "material": "rubber",
+      "required": true
+    },
+    {
+      "id": "S3",
+      "hits": 1,
+      "material": "stone",
+      "required": true
+    }
+  ],
+  "sources": [],
+  "cradles": [],
+  "sockets": [],
+  "rotors": [],
+  "bridges": [],
+  "motes": [],
+  "goalId": "G",
+  "canonicalSolution": [
+    {
+      "shot": 1,
+      "from": "P_start",
+      "mode": "normal",
+      "aimDeg": 25,
+      "powerPct": 65,
+      "echo": null,
+      "fuse": [],
+      "contacts": [
+        {
+          "target": "S1",
+          "result": "hit"
+        },
+        {
+          "target": "S2",
+          "result": "hit"
+        }
+      ],
+      "restAt": "P_pad1"
+    },
+    {
+      "shot": 2,
+      "from": "P_pad1",
+      "mode": "normal",
+      "aimDeg": 140,
+      "powerPct": 58,
+      "echo": null,
+      "fuse": [],
+      "contacts": [
+        {
+          "target": "S3",
+          "result": "hit"
+        }
+      ],
+      "restAt": "P_pad2"
+    },
+    {
+      "shot": 3,
+      "from": "P_pad2",
+      "mode": "normal",
+      "aimDeg": 30,
+      "powerPct": 55,
+      "echo": null,
+      "fuse": [],
+      "contacts": [
+        {
+          "target": "G",
+          "result": "goal"
+        }
+      ],
+      "restAt": "G"
+    }
+  ]
+}

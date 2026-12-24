@@ -1,0 +1,231 @@
+{
+  "schema": "bounce-level/1",
+  "id": "LVL-04-01",
+  "chapter": 4,
+  "index": 1,
+  "titleKey": "level.lvl-04-01.title",
+  "title": "Dawn Calibration",
+  "tier": "Hard",
+  "type": "Standard",
+  "difficulty": "Hard",
+  "parShots": 5,
+  "shotLimit": 8,
+  "starRules": {
+    "one": "Reach the Goal Well with all required seals complete.",
+    "two": "Complete the level with shotsUsed <= parShots + 2.",
+    "three": "Complete the level with shotsUsed <= parShots AND every optional Memory Echo in the level collected."
+  },
+  "optionalEchoTotal": 1,
+  "optionalMoteIds": [
+    "MEM-09"
+  ],
+  "expectedMinutes": 8,
+  "targetFirstTry": "52%",
+  "music": "MUS-006",
+  "storyBefore": "STB-019",
+  "storyAfter": "STB-020",
+  "restoration": null,
+  "newElement": "Mastery remix of mechanism, compound and two-hit stone",
+  "teaching": "Recall the full mechanism-plus-compound pattern without a new mechanic.",
+  "summary": "Light a two-hit stone seal, ice and membrane seals, open the bridge, collect MEM-09, fuse two Launch Echoes and enter the Goal Well.",
+  "goal": "Light a two-hit stone seal, ice and membrane seals, open the bridge, collect MEM-09, fuse two Launch Echoes and enter the Goal Well.",
+  "layoutNote": "Rotor top-left, K_rotor on P_socket, B1 to P_cradle, E_a and E_b around cradle, S2 left loop, S3 and MEM-09 right arc, G upper-right.",
+  "objectsDetail": "OBJ-001 Bobo; OBJ-002 Rubber; OBJ-003 Stone; OBJ-004 Ice; OBJ-005 Membrane; OBJ-008 E_rotor (Mechanism); OBJ-007 E_a (9,6) and E_b (5,5); OBJ-009 C_a at P_cradle; OBJ-010 K_rotor at P_socket; OBJ-012 B1; OBJ-006 S1 (2 hits, stone), S2 (ice), S3 (membrane); OBJ-014 MEM-09; OBJ-013 Goal Well.",
+  "nodes": [
+    "P_start",
+    "P_socket",
+    "P_cradle",
+    "P_far",
+    "G"
+  ],
+  "startNode": "P_start",
+  "seals": [
+    {
+      "id": "S1",
+      "hits": 2,
+      "material": "stone",
+      "required": true
+    },
+    {
+      "id": "S2",
+      "hits": 1,
+      "material": "ice",
+      "required": true
+    },
+    {
+      "id": "S3",
+      "hits": 1,
+      "material": "membrane",
+      "required": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "E_rotor",
+      "name": "Broken Rotor",
+      "kind": "mechanism"
+    },
+    {
+      "id": "E_a",
+      "name": "Calibration A",
+      "kind": "launch",
+      "vector": [
+        9,
+        6
+      ]
+    },
+    {
+      "id": "E_b",
+      "name": "Calibration B",
+      "kind": "launch",
+      "vector": [
+        5,
+        5
+      ]
+    }
+  ],
+  "cradles": [
+    {
+      "id": "C_a",
+      "matches": "E_a",
+      "node": "P_cradle"
+    }
+  ],
+  "sockets": [
+    {
+      "id": "K_rotor",
+      "matches": "E_rotor",
+      "node": "P_socket",
+      "opens": "B1"
+    }
+  ],
+  "rotors": [
+    {
+      "id": "R1",
+      "opens": "B1"
+    }
+  ],
+  "bridges": [
+    {
+      "id": "B1",
+      "initiallyOpen": false
+    }
+  ],
+  "motes": [
+    {
+      "id": "MEM-09",
+      "optional": true
+    }
+  ],
+  "goalId": "G",
+  "canonicalSolution": [
+    {
+      "shot": 1,
+      "from": "P_start",
+      "mode": "normal",
+      "aimDeg": 25,
+      "powerPct": 70,
+      "echo": null,
+      "fuse": [],
+      "contacts": [
+        {
+          "target": "E_rotor",
+          "result": "capture"
+        },
+        {
+          "target": "S1",
+          "result": "hit"
+        }
+      ],
+      "restAt": "P_socket"
+    },
+    {
+      "action": "replayMechanism",
+      "at": "K_rotor",
+      "echo": "E_rotor"
+    },
+    {
+      "shot": 2,
+      "from": "P_socket",
+      "mode": "normal",
+      "aimDeg": 35,
+      "powerPct": 65,
+      "echo": null,
+      "fuse": [],
+      "contacts": [
+        {
+          "target": "B1",
+          "result": "cross"
+        },
+        {
+          "target": "E_a",
+          "result": "capture"
+        },
+        {
+          "target": "S1",
+          "result": "hit"
+        }
+      ],
+      "restAt": "P_cradle"
+    },
+    {
+      "shot": 3,
+      "from": "P_cradle",
+      "mode": "normal",
+      "aimDeg": 300,
+      "powerPct": 65,
+      "echo": null,
+      "fuse": [],
+      "contacts": [
+        {
+          "target": "E_b",
+          "result": "capture"
+        },
+        {
+          "target": "S2",
+          "result": "hit"
+        }
+      ],
+      "restAt": "P_cradle"
+    },
+    {
+      "shot": 4,
+      "from": "P_cradle",
+      "mode": "compound",
+      "aimDeg": 0,
+      "powerPct": 0,
+      "echo": null,
+      "fuse": [
+        "E_a",
+        "E_b"
+      ],
+      "contacts": [
+        {
+          "target": "S3",
+          "result": "hit"
+        },
+        {
+          "target": "MEM-09",
+          "result": "collect"
+        }
+      ],
+      "restAt": "P_far"
+    },
+    {
+      "shot": 5,
+      "from": "P_far",
+      "mode": "normal",
+      "aimDeg": 340,
+      "powerPct": 55,
+      "echo": null,
+      "fuse": [],
+      "contacts": [
+        {
+          "target": "G",
+          "result": "goal"
+        }
+      ],
+      "restAt": "G"
+    }
+  ]
+}

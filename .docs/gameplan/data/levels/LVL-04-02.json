@@ -1,0 +1,210 @@
+{
+  "schema": "bounce-level/1",
+  "id": "LVL-04-02",
+  "chapter": 4,
+  "index": 2,
+  "titleKey": "level.lvl_04_02.title",
+  "title": "Ring of Comets",
+  "tier": "Hard",
+  "type": "Standard",
+  "difficulty": "Hard",
+  "parShots": 5,
+  "shotLimit": 8,
+  "starRules": {
+    "one": "Reach the Goal Well with all required seals complete.",
+    "two": "Complete the level with shotsUsed <= parShots + 2.",
+    "three": "Complete the level with shotsUsed <= parShots AND every optional Memory Echo in the level collected."
+  },
+  "optionalEchoTotal": 1,
+  "optionalMoteIds": [
+    "MEM-10"
+  ],
+  "expectedMinutes": 8,
+  "targetFirstTry": "34%",
+  "music": "MUS-006",
+  "storyBefore": null,
+  "storyAfter": "STB-021",
+  "restoration": "RESTORE-07",
+  "newElement": "Curved membrane arcs and three contacts in one compound shot",
+  "teaching": "Chain two contacts on a curved ice wall inside a single compound launch.",
+  "summary": "Light a two-hit membrane seal and a two-hit ice seal in one compound shot, plus rubber and stone seals, collect MEM-10 and enter the Goal Well.",
+  "goal": "Light a two-hit membrane seal and a two-hit ice seal in one compound shot, plus rubber and stone seals, collect MEM-10 and enter the Goal Well.",
+  "layoutNote": "Membrane rail above P_cradle, E_a and E_b on either side, curved ice wall with S2 on far arc, S3 in the middle, S4 and MEM-10 on far lane, G under the rings.",
+  "objectsDetail": "OBJ-001 Bobo; OBJ-002 Rubber; OBJ-003 Stone; OBJ-004 Ice; OBJ-005 Membrane; OBJ-007 Echo Sources E_a (12,5) and E_b (2,11); OBJ-009 Echo Cradle C_a at P_cradle; OBJ-006 Pulse Seals S1 (2 hits, membrane), S2 (2 hits, ice), S3 (rubber), S4 (stone); OBJ-014 Memory Mote MEM-10; OBJ-013 Goal Well.",
+  "nodes": [
+    "P_start",
+    "P_cradle",
+    "P_far",
+    "P_pad",
+    "G"
+  ],
+  "startNode": "P_start",
+  "seals": [
+    {
+      "id": "S1",
+      "hits": 2,
+      "material": "membrane",
+      "required": true
+    },
+    {
+      "id": "S2",
+      "hits": 2,
+      "material": "ice",
+      "required": true
+    },
+    {
+      "id": "S3",
+      "hits": 1,
+      "material": "rubber",
+      "required": true
+    },
+    {
+      "id": "S4",
+      "hits": 1,
+      "material": "stone",
+      "required": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "E_a",
+      "name": "Crescent A",
+      "kind": "launch",
+      "vector": [
+        12,
+        5
+      ]
+    },
+    {
+      "id": "E_b",
+      "name": "Crescent B",
+      "kind": "launch",
+      "vector": [
+        2,
+        11
+      ]
+    }
+  ],
+  "cradles": [
+    {
+      "id": "C_a",
+      "matches": "E_a",
+      "node": "P_cradle"
+    }
+  ],
+  "sockets": [],
+  "rotors": [],
+  "bridges": [],
+  "motes": [
+    {
+      "id": "MEM-10",
+      "optional": true
+    }
+  ],
+  "goalId": "G",
+  "canonicalSolution": [
+    {
+      "shot": 1,
+      "from": "P_start",
+      "mode": "normal",
+      "aimDeg": 15,
+      "powerPct": 70,
+      "echo": null,
+      "fuse": [],
+      "contacts": [
+        {
+          "target": "E_a",
+          "result": "capture"
+        },
+        {
+          "target": "S1",
+          "result": "hit"
+        }
+      ],
+      "restAt": "P_cradle"
+    },
+    {
+      "shot": 2,
+      "from": "P_cradle",
+      "mode": "normal",
+      "aimDeg": 285,
+      "powerPct": 65,
+      "echo": null,
+      "fuse": [],
+      "contacts": [
+        {
+          "target": "E_b",
+          "result": "capture"
+        },
+        {
+          "target": "S1",
+          "result": "hit"
+        }
+      ],
+      "restAt": "P_cradle"
+    },
+    {
+      "shot": 3,
+      "from": "P_cradle",
+      "mode": "compound",
+      "aimDeg": 0,
+      "powerPct": 0,
+      "echo": null,
+      "fuse": [
+        "E_a",
+        "E_b"
+      ],
+      "contacts": [
+        {
+          "target": "S2",
+          "result": "hit"
+        },
+        {
+          "target": "S3",
+          "result": "hit"
+        },
+        {
+          "target": "S2",
+          "result": "hit"
+        }
+      ],
+      "restAt": "P_far"
+    },
+    {
+      "shot": 4,
+      "from": "P_far",
+      "mode": "normal",
+      "aimDeg": 20,
+      "powerPct": 60,
+      "echo": null,
+      "fuse": [],
+      "contacts": [
+        {
+          "target": "MEM-10",
+          "result": "collect"
+        },
+        {
+          "target": "S4",
+          "result": "hit"
+        }
+      ],
+      "restAt": "P_pad"
+    },
+    {
+      "shot": 5,
+      "from": "P_pad",
+      "mode": "normal",
+      "aimDeg": 340,
+      "powerPct": 55,
+      "echo": null,
+      "fuse": [],
+      "contacts": [
+        {
+          "target": "G",
+          "result": "goal"
+        }
+      ],
+      "restAt": "G"
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "schema": "bounce-level/1",
+  "id": "LVL-02-02",
+  "chapter": 2,
+  "index": 2,
+  "titleKey": "level.lvl-02-02.title",
+  "title": "Two Memories",
+  "tier": "Medium",
+  "type": "Standard",
+  "difficulty": "Medium",
+  "parShots": 5,
+  "shotLimit": 8,
+  "starRules": {
+    "one": "Reach the Goal Well with all required seals complete.",
+    "two": "Complete the level with shotsUsed <= parShots + 2.",
+    "three": "Complete the level with shotsUsed <= parShots AND every optional Memory Echo in the level collected."
+  },
+  "optionalEchoTotal": 1,
+  "optionalMoteIds": [
+    "MEM-03"
+  ],
+  "expectedMinutes": 5,
+  "targetFirstTry": "66%",
+  "music": "MUS-004",
+  "storyBefore": null,
+  "storyAfter": "STB-008",
+  "restoration": "RESTORE-03",
+  "newElement": "Two Echo Ring slots; choosing which stored leap to spend first",
+  "teaching": "Manage two stored Launch Echoes and choose the order of two canyon leaps.",
+  "summary": "Capture two Launch Echoes, use one to light an ice seal, collect MEM-03 and a stone seal, return to the matching cradle and use the second echo to enter the Goal Well.",
+  "goal": "Capture two Launch Echoes, use one to light an ice seal, collect MEM-03 and a stone seal, return to the matching cradle and use the second echo to enter the Goal Well.",
+  "layoutNote": "E_a above P_start, E_b above P_edgeA; C_b at P_edgeB; ice seal S2 on the far wall; MEM-03 and S3 on the return ledge; C_a at P_edgeA.",
+  "objectsDetail": "OBJ-001 Bobo; OBJ-002 Rubber; OBJ-003 Stone; OBJ-004 Ice; OBJ-007 Echo Sources E_a (11,5) and E_b (4,10); OBJ-009 Echo Cradles C_a at P_edgeA and C_b at P_edgeB; OBJ-006 Pulse Seals S1 (2 hits, rubber), S2 (ice), S3 (stone); OBJ-014 Memory Mote MEM-03; OBJ-013 Goal Well.",
+  "nodes": [
+    "P_start",
+    "P_edgeA",
+    "P_edgeB",
+    "P_far",
+    "G"
+  ],
+  "startNode": "P_start",
+  "seals": [
+    {
+      "id": "S1",
+      "hits": 2,
+      "material": "rubber",
+      "required": true
+    },
+    {
+      "id": "S2",
+      "hits": 1,
+      "material": "ice",
+      "required": true
+    },
+    {
+      "id": "S3",
+      "hits": 1,
+      "material": "stone",
+      "required": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "E_a",
+      "name": "Low Leap",
+      "kind": "launch",
+      "vector": [
+        11,
+        5
+      ]
+    },
+    {
+      "id": "E_b",
+      "name": "High Leap",
+      "kind": "launch",
+      "vector": [
+        4,
+        10
+      ]
+    }
+  ],
+  "cradles": [
+    {
+      "id": "C_a",
+      "matches": "E_a",
+      "node": "P_edgeA"
+    },
+    {
+      "id": "C_b",
+      "matches": "E_b",
+      "node": "P_edgeB"
+    }
+  ],
+  "sockets": [],
+  "rotors": [],
+  "bridges": [],
+  "motes": [
+    {
+      "id": "MEM-03",
+      "optional": true
+    }
+  ],
+  "goalId": "G",
+  "canonicalSolution": [
+    {
+      "shot": 1,
+      "from": "P_start",
+      "mode": "normal",
+      "aimDeg": 25,
+      "powerPct": 70,
+      "echo": null,
+      "fuse": [],
+      "contacts": [
+        {
+          "target": "E_a",
+          "result": "capture"
+        },
+        {
+          "target": "S1",
+          "result": "hit"
+        }
+      ],
+      "restAt": "P_edgeA"
+    },
+    {
+      "shot": 2,
+      "from": "P_edgeA",
+      "mode": "normal",
+      "aimDeg": 200,
+      "powerPct": 60,
+      "echo": null,
+      "fuse": [],
+      "contacts": [
+        {
+          "target": "E_b",
+          "result": "capture"
+        },
+        {
+          "target": "S1",
+          "result": "hit"
+        }
+      ],
+      "restAt": "P_edgeB"
+    },
+    {
+      "shot": 3,
+      "from": "P_edgeB",
+      "mode": "echo",
+      "aimDeg": 0,
+      "powerPct": 0,
+      "echo": "E_b",
+      "fuse": [],
+      "contacts": [
+        {
+          "target": "S2",
+          "result": "hit"
+        }
+      ],
+      "restAt": "P_far"
+    },
+    {
+      "shot": 4,
+      "from": "P_far",
+      "mode": "normal",
+      "aimDeg": 15,
+      "powerPct": 65,
+      "echo": null,
+      "fuse": [],
+      "contacts": [
+        {
+          "target": "MEM-03",
+          "result": "collect"
+        },
+        {
+          "target": "S3",
+          "result": "hit"
+        }
+      ],
+      "restAt": "P_edgeA"
+    },
+    {
+      "shot": 5,
+      "from": "P_edgeA",
+      "mode": "echo",
+      "aimDeg": 0,
+      "powerPct": 0,
+      "echo": "E_a",
+      "fuse": [],
+      "contacts": [
+        {
+          "target": "G",
+          "result": "goal"
+        }
+      ],
+      "restAt": "G"
+    }
+  ]
+}

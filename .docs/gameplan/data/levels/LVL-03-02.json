@@ -1,0 +1,193 @@
+{
+  "schema": "bounce-level/1",
+  "id": "LVL-03-02",
+  "chapter": 3,
+  "index": 2,
+  "titleKey": "level.lvl_03_02.title",
+  "title": "Two Into One",
+  "tier": "Hard",
+  "type": "Standard",
+  "difficulty": "Hard",
+  "parShots": 4,
+  "shotLimit": 7,
+  "starRules": {
+    "one": "Reach the Goal Well with all required seals complete.",
+    "two": "Complete the level with shotsUsed <= parShots + 2.",
+    "three": "Complete the level with shotsUsed <= parShots AND every optional Memory Echo in the level collected."
+  },
+  "optionalEchoTotal": 1,
+  "optionalMoteIds": [
+    "MEM-06"
+  ],
+  "expectedMinutes": 6,
+  "targetFirstTry": "48%",
+  "music": "MUS-005",
+  "storyBefore": null,
+  "storyAfter": "STB-015",
+  "restoration": "RESTORE-05",
+  "newElement": "Compound Echo under pressure with two-hit ice, membrane, stone and rubber seals",
+  "teaching": "Bank two strong Launch Echoes and spend them in one precise compound launch.",
+  "summary": "Light a two-hit ice seal, capture two Launch Echoes, collect MEM-06, fuse them to hit membrane, stone and rubber seals, then enter the Goal Well.",
+  "goal": "Light a two-hit ice seal, capture two Launch Echoes, collect MEM-06, fuse them to hit membrane, stone and rubber seals, then enter the Goal Well.",
+  "layoutNote": "Ice rail top-left holding S1; E_a and E_b flank P_cradle; MEM-06 near S1 return lane; S2, S3 and S4 lined across the far arc; G on exit.",
+  "objectsDetail": "OBJ-001 Bobo; OBJ-002 Rubber; OBJ-003 Stone; OBJ-004 Ice; OBJ-005 Membrane; OBJ-007 Echo Sources E_a (13,3) and E_b (1,12); OBJ-009 Echo Cradle C_a at P_cradle; OBJ-006 Pulse Seals S1 (2 hits, ice), S2 (membrane), S3 (stone), S4 (rubber); OBJ-014 Memory Mote MEM-06; OBJ-013 Goal Well.",
+  "nodes": [
+    "P_start",
+    "P_cradle",
+    "P_far",
+    "G"
+  ],
+  "startNode": "P_start",
+  "seals": [
+    {
+      "id": "S1",
+      "hits": 2,
+      "material": "ice",
+      "required": true
+    },
+    {
+      "id": "S2",
+      "hits": 1,
+      "material": "membrane",
+      "required": true
+    },
+    {
+      "id": "S3",
+      "hits": 1,
+      "material": "stone",
+      "required": true
+    },
+    {
+      "id": "S4",
+      "hits": 1,
+      "material": "rubber",
+      "required": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "E_a",
+      "name": "Sharp Left Echo",
+      "kind": "launch",
+      "vector": [
+        13,
+        3
+      ]
+    },
+    {
+      "id": "E_b",
+      "name": "Tall Echo",
+      "kind": "launch",
+      "vector": [
+        1,
+        12
+      ]
+    }
+  ],
+  "cradles": [
+    {
+      "id": "C_a",
+      "matches": "E_a",
+      "node": "P_cradle"
+    }
+  ],
+  "sockets": [],
+  "rotors": [],
+  "bridges": [],
+  "motes": [
+    {
+      "id": "MEM-06",
+      "optional": true
+    }
+  ],
+  "goalId": "G",
+  "canonicalSolution": [
+    {
+      "shot": 1,
+      "from": "P_start",
+      "mode": "normal",
+      "aimDeg": 10,
+      "powerPct": 75,
+      "echo": null,
+      "fuse": [],
+      "contacts": [
+        {
+          "target": "E_a",
+          "result": "capture"
+        },
+        {
+          "target": "S1",
+          "result": "hit"
+        }
+      ],
+      "restAt": "P_cradle"
+    },
+    {
+      "shot": 2,
+      "from": "P_cradle",
+      "mode": "normal",
+      "aimDeg": 300,
+      "powerPct": 70,
+      "echo": null,
+      "fuse": [],
+      "contacts": [
+        {
+          "target": "E_b",
+          "result": "capture"
+        },
+        {
+          "target": "S1",
+          "result": "hit"
+        },
+        {
+          "target": "MEM-06",
+          "result": "collect"
+        }
+      ],
+      "restAt": "P_cradle"
+    },
+    {
+      "shot": 3,
+      "from": "P_cradle",
+      "mode": "compound",
+      "aimDeg": 0,
+      "powerPct": 0,
+      "echo": null,
+      "fuse": [
+        "E_a",
+        "E_b"
+      ],
+      "contacts": [
+        {
+          "target": "S2",
+          "result": "hit"
+        },
+        {
+          "target": "S3",
+          "result": "hit"
+        },
+        {
+          "target": "S4",
+          "result": "hit"
+        }
+      ],
+      "restAt": "P_far"
+    },
+    {
+      "shot": 4,
+      "from": "P_far",
+      "mode": "normal",
+      "aimDeg": 345,
+      "powerPct": 55,
+      "echo": null,
+      "fuse": [],
+      "contacts": [
+        {
+          "target": "G",
+          "result": "goal"
+        }
+      ],
+      "restAt": "G"
+    }
+  ]
+}

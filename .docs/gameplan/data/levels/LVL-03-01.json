@@ -1,0 +1,172 @@
+{
+  "schema": "bounce-level/1",
+  "id": "LVL-03-01",
+  "chapter": 3,
+  "index": 1,
+  "titleKey": "level.lvl-03-01.title",
+  "title": "Loop Line",
+  "tier": "Medium",
+  "type": "Standard",
+  "difficulty": "Medium",
+  "parShots": 4,
+  "shotLimit": 7,
+  "starRules": {
+    "one": "Reach the Goal Well with all required seals complete.",
+    "two": "Complete the level with shotsUsed <= parShots + 2.",
+    "three": "Complete the level with shotsUsed <= parShots AND every optional Memory Echo in the level collected."
+  },
+  "optionalEchoTotal": 0,
+  "optionalMoteIds": [],
+  "expectedMinutes": 5,
+  "targetFirstTry": "62%",
+  "music": "MUS-005",
+  "storyBefore": "STB-013",
+  "storyAfter": "STB-014",
+  "restoration": null,
+  "newElement": "Compound Echo: fuse two Launch Echoes into one new trajectory",
+  "teaching": "Capture two Launch Echoes, fuse them at an Echo Cradle and use the compound launch to light two seals.",
+  "summary": "Capture Launch Echoes E_a and E_b, light both pips of rubber S1, fuse the two echoes at the cradle, launch the compound vector to hit stone S2 and membrane S3, then enter the Goal Well.",
+  "goal": "Capture Launch Echoes E_a and E_b, light both pips of rubber S1, fuse the two echoes at the cradle, launch the compound vector to hit stone S2 and membrane S3, then enter the Goal Well.",
+  "layoutNote": "E_a and E_b on opposite sides of P_cradle_a; S1 above; far arc holds S2 and S3; G on exit rail.",
+  "objectsDetail": "OBJ-001 Bobo; OBJ-002 Rubber; OBJ-003 Stone; OBJ-005 Membrane; OBJ-007 Echo Sources E_a (12,2) and E_b (2,10); OBJ-009 Echo Cradle C_a at P_cradle_a; OBJ-006 Pulse Seals S1 (2 hits, rubber), S2 (stone), S3 (membrane); OBJ-013 Goal Well.",
+  "nodes": [
+    "P_start",
+    "P_cradle_a",
+    "P_far",
+    "G"
+  ],
+  "startNode": "P_start",
+  "seals": [
+    {
+      "id": "S1",
+      "hits": 2,
+      "material": "rubber",
+      "required": true
+    },
+    {
+      "id": "S2",
+      "hits": 1,
+      "material": "stone",
+      "required": true
+    },
+    {
+      "id": "S3",
+      "hits": 1,
+      "material": "membrane",
+      "required": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "E_a",
+      "name": "Low Loop",
+      "kind": "launch",
+      "vector": [
+        12,
+        2
+      ]
+    },
+    {
+      "id": "E_b",
+      "name": "High Loop",
+      "kind": "launch",
+      "vector": [
+        2,
+        10
+      ]
+    }
+  ],
+  "cradles": [
+    {
+      "id": "C_a",
+      "matches": "E_a",
+      "node": "P_cradle_a"
+    }
+  ],
+  "sockets": [],
+  "rotors": [],
+  "bridges": [],
+  "motes": [],
+  "goalId": "G",
+  "canonicalSolution": [
+    {
+      "shot": 1,
+      "from": "P_start",
+      "mode": "normal",
+      "aimDeg": 20,
+      "powerPct": 70,
+      "echo": null,
+      "fuse": [],
+      "contacts": [
+        {
+          "target": "E_a",
+          "result": "capture"
+        },
+        {
+          "target": "S1",
+          "result": "hit"
+        }
+      ],
+      "restAt": "P_cradle_a"
+    },
+    {
+      "shot": 2,
+      "from": "P_cradle_a",
+      "mode": "normal",
+      "aimDeg": 280,
+      "powerPct": 65,
+      "echo": null,
+      "fuse": [],
+      "contacts": [
+        {
+          "target": "E_b",
+          "result": "capture"
+        },
+        {
+          "target": "S1",
+          "result": "hit"
+        }
+      ],
+      "restAt": "P_cradle_a"
+    },
+    {
+      "shot": 3,
+      "from": "P_cradle_a",
+      "mode": "compound",
+      "aimDeg": 0,
+      "powerPct": 0,
+      "echo": null,
+      "fuse": [
+        "E_a",
+        "E_b"
+      ],
+      "contacts": [
+        {
+          "target": "S2",
+          "result": "hit"
+        },
+        {
+          "target": "S3",
+          "result": "hit"
+        }
+      ],
+      "restAt": "P_far"
+    },
+    {
+      "shot": 4,
+      "from": "P_far",
+      "mode": "normal",
+      "aimDeg": 340,
+      "powerPct": 55,
+      "echo": null,
+      "fuse": [],
+      "contacts": [
+        {
+          "target": "G",
+          "result": "goal"
+        }
+      ],
+      "restAt": "G"
+    }
+  ]
+}

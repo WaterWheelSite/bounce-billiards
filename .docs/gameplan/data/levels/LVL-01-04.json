@@ -1,0 +1,176 @@
+{
+  "schema": "bounce-level/1",
+  "id": "LVL-01-04",
+  "chapter": 1,
+  "index": 4,
+  "titleKey": "level.lvl_01_04.title",
+  "title": "Station Heart",
+  "tier": "Easy",
+  "type": "Story",
+  "difficulty": "Easy",
+  "parShots": 4,
+  "shotLimit": 7,
+  "starRules": {
+    "one": "Reach the Goal Well with all required seals complete.",
+    "two": "Complete the level with shotsUsed <= parShots + 2.",
+    "three": "Complete the level with shotsUsed <= parShots AND every optional Memory Echo in the level collected."
+  },
+  "optionalEchoTotal": 1,
+  "optionalMoteIds": [
+    "MEM-02"
+  ],
+  "expectedMinutes": 5,
+  "targetFirstTry": "72%",
+  "music": "MUS-003",
+  "storyBefore": "STB-004",
+  "storyAfter": "STB-005",
+  "restoration": "RESTORE-02",
+  "newElement": "Membrane boost, Rotor Gate reaction and memory-bearing station heart",
+  "teaching": "Chain a membrane boost into a rotor hit, wake the station heart and collect a hidden Memory Mote.",
+  "summary": "Light membrane, stone, rubber and ice seals, turn the great rotor to extend the bridge, collect MEM-02 and enter the Goal Well.",
+  "goal": "Light membrane, stone, rubber and ice seals, turn the great rotor to extend the bridge, collect MEM-02 and enter the Goal Well.",
+  "layoutNote": "Membrane rail left, stone ledge below, rotor R1 above central gap, bridge B1 between P_pad2 and P_pad3, MEM-02 tucked beside ice seal S4.",
+  "objectsDetail": "OBJ-001 Bobo; OBJ-002 Rubber; OBJ-003 Stone; OBJ-004 Ice; OBJ-005 Membrane; OBJ-006 Pulse Seals S1 (2 hits, membrane), S2 (stone), S3 (rubber), S4 (ice); OBJ-011 Rotor Gate R1; OBJ-012 Spring Bridge B1; OBJ-014 Memory Mote MEM-02; OBJ-013 Goal Well.",
+  "nodes": [
+    "P_start",
+    "P_pad1",
+    "P_pad2",
+    "P_pad3",
+    "G"
+  ],
+  "startNode": "P_start",
+  "seals": [
+    {
+      "id": "S1",
+      "hits": 2,
+      "material": "membrane",
+      "required": true
+    },
+    {
+      "id": "S2",
+      "hits": 1,
+      "material": "stone",
+      "required": true
+    },
+    {
+      "id": "S3",
+      "hits": 1,
+      "material": "rubber",
+      "required": true
+    },
+    {
+      "id": "S4",
+      "hits": 1,
+      "material": "ice",
+      "required": true
+    }
+  ],
+  "sources": [],
+  "cradles": [],
+  "sockets": [],
+  "rotors": [
+    {
+      "id": "R1",
+      "opens": "B1"
+    }
+  ],
+  "bridges": [
+    {
+      "id": "B1",
+      "initiallyOpen": false
+    }
+  ],
+  "motes": [
+    {
+      "id": "MEM-02",
+      "optional": true
+    }
+  ],
+  "goalId": "G",
+  "canonicalSolution": [
+    {
+      "shot": 1,
+      "from": "P_start",
+      "mode": "normal",
+      "aimDeg": 16,
+      "powerPct": 70,
+      "echo": null,
+      "fuse": [],
+      "contacts": [
+        {
+          "target": "S1",
+          "result": "hit"
+        },
+        {
+          "target": "S2",
+          "result": "hit"
+        },
+        {
+          "target": "S1",
+          "result": "hit"
+        }
+      ],
+      "restAt": "P_pad1"
+    },
+    {
+      "shot": 2,
+      "from": "P_pad1",
+      "mode": "normal",
+      "aimDeg": 75,
+      "powerPct": 60,
+      "echo": null,
+      "fuse": [],
+      "contacts": [
+        {
+          "target": "R1",
+          "result": "hit"
+        },
+        {
+          "target": "S3",
+          "result": "hit"
+        }
+      ],
+      "restAt": "P_pad2"
+    },
+    {
+      "shot": 3,
+      "from": "P_pad2",
+      "mode": "normal",
+      "aimDeg": 160,
+      "powerPct": 65,
+      "echo": null,
+      "fuse": [],
+      "contacts": [
+        {
+          "target": "B1",
+          "result": "cross"
+        },
+        {
+          "target": "MEM-02",
+          "result": "collect"
+        },
+        {
+          "target": "S4",
+          "result": "hit"
+        }
+      ],
+      "restAt": "P_pad3"
+    },
+    {
+      "shot": 4,
+      "from": "P_pad3",
+      "mode": "normal",
+      "aimDeg": 30,
+      "powerPct": 55,
+      "echo": null,
+      "fuse": [],
+      "contacts": [
+        {
+          "target": "G",
+          "result": "goal"
+        }
+      ],
+      "restAt": "G"
+    }
+  ]
+}

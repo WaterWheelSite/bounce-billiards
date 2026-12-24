@@ -1,0 +1,112 @@
+{
+  "schema": "bounce-level/1",
+  "id": "LVL-01-02",
+  "chapter": 1,
+  "index": 2,
+  "titleKey": "level.lvl_01_02.title",
+  "title": "Two Beats",
+  "tier": "Tutorial",
+  "type": "Tutorial",
+  "difficulty": "Tutorial",
+  "parShots": 2,
+  "shotLimit": 5,
+  "starRules": {
+    "one": "Reach the Goal Well with all required seals complete.",
+    "two": "Complete the level with shotsUsed <= parShots + 2.",
+    "three": "Complete the level with shotsUsed <= parShots AND every optional Memory Echo in the level collected."
+  },
+  "optionalEchoTotal": 1,
+  "optionalMoteIds": [
+    "MEM-01"
+  ],
+  "expectedMinutes": 3,
+  "targetFirstTry": "90%",
+  "music": "MUS-003",
+  "storyBefore": null,
+  "storyAfter": "STB-003",
+  "restoration": "RESTORE-01",
+  "newElement": "Multi-collision shot with a two-hit seal; Stone versus Rubber",
+  "teaching": "One launch can hit several targets; light both pips of a two-hit seal.",
+  "summary": "One launch lights both pips of a two-hit rubber seal and a stone seal; a second launch collects the Memory Mote and enters the Goal Well.",
+  "goal": "One launch lights both pips of a two-hit rubber seal and a stone seal; a second launch collects the Memory Mote and enters the Goal Well.",
+  "layoutNote": "S1 on the upper rubber wall, S2 on a slate bumper below the return line, MEM-01 in a side alcove, Goal Well right of the upper pad.",
+  "objectsDetail": "OBJ-001 Bobo; OBJ-002 Rubber wall; OBJ-003 Stone bumper; OBJ-006 Pulse Seal S1 (2 hits, rubber) and S2 (1 hit, stone); OBJ-014 Memory Mote MEM-01; OBJ-013 Goal Well.",
+  "nodes": [
+    "P_start",
+    "P_pad1",
+    "G"
+  ],
+  "startNode": "P_start",
+  "seals": [
+    {
+      "id": "S1",
+      "hits": 2,
+      "material": "rubber",
+      "required": true
+    },
+    {
+      "id": "S2",
+      "hits": 1,
+      "material": "stone",
+      "required": true
+    }
+  ],
+  "sources": [],
+  "cradles": [],
+  "sockets": [],
+  "rotors": [],
+  "bridges": [],
+  "motes": [
+    {
+      "id": "MEM-01",
+      "optional": true
+    }
+  ],
+  "goalId": "G",
+  "canonicalSolution": [
+    {
+      "shot": 1,
+      "from": "P_start",
+      "mode": "normal",
+      "aimDeg": 22,
+      "powerPct": 72,
+      "echo": null,
+      "fuse": [],
+      "contacts": [
+        {
+          "target": "S1",
+          "result": "hit"
+        },
+        {
+          "target": "S2",
+          "result": "hit"
+        },
+        {
+          "target": "S1",
+          "result": "hit"
+        }
+      ],
+      "restAt": "P_pad1"
+    },
+    {
+      "shot": 2,
+      "from": "P_pad1",
+      "mode": "normal",
+      "aimDeg": 150,
+      "powerPct": 65,
+      "echo": null,
+      "fuse": [],
+      "contacts": [
+        {
+          "target": "MEM-01",
+          "result": "collect"
+        },
+        {
+          "target": "G",
+          "result": "goal"
+        }
+      ],
+      "restAt": "G"
+    }
+  ]
+}
