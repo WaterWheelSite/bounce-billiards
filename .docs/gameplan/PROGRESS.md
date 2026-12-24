@@ -1,7 +1,7 @@
 # Progress — Bounce Billiards: The Last Rebound
 
 Output root: `C:\Work\Game-dev\bounce-billiards\.docs\gameplan\`
-Repository: `WaterWheelSite/bounce-billiards` (private) · Branch: `main` · Date: 2026-12-24
+Repository: `WaterWheelSite/bounce-billiards` (public) · Branch: `main` · Date: 2026-12-24
 Mode: **one-go** — Checkpoints 1-3 completed in this run without waiting for `"continue"`, as the user explicitly authorized no approvals and requested the complete design and implementing plan in one go.
 Preset: **Standard** (`ASM-001`, `DEC-001`).
 

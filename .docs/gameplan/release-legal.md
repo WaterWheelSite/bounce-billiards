@@ -101,7 +101,7 @@ Nominal launch path is about 35 weeks plus up to 6 weeks of contingency/rating/s
 | Art outsource or generation | Prompts cover 507 generated outputs; internal or commissioned art budget to be quoted | Art director; licence and AI disclosure proof required |
 | Audio | 89 SFX outputs, 22 music stems; internal or commissioned; no voice acting | Audio lead |
 | Fonts and packages | Fredoka and Atkinson Hyperlegible OFL at no licence fee; Unity 6 LTS and baseline packages under Unity licence terms | Verify Unity commercial terms and font proof (OQ-007) |
-| Tools and infrastructure | GitHub private repo, GitHub Actions minutes, Git LFS storage, local build machines | Technical lead; free/low tiers assumed, verify |
+| Tools and infrastructure | GitHub repository under WaterWheelSite (public), GitHub Actions minutes, Git LFS storage, local build machines | Technical lead; free/low tiers assumed, verify |
 | QA hardware | One low-end integrated laptop, one target desktop GPU, one high desktop or cloud-equivalent; monitors 16:9, 16:10, 21:9 | QA lead; confirm actual devices |
 | Steam Direct / platform fees | Verify current Steamworks fee and recoupable terms (`POL-003`); not assumed in package | Producer |
 | Legal / rating / trademark | External review, trademark search, rating questionnaires, privacy/EULA review | Producer/legal; quotes pending |
